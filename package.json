@@ -1,0 +1,14 @@
+{
+  "name": "minfiber",
+  "version": "0.1.0",
+  "description": "The ideas behind React in one file, with fewer moves when a list changes its order",
+  "type": "module",
+  "exports": "./minfiber.js",
+  "scripts": {
+    "test": "node --test",
+    "benchmark": "node benchmark.js"
+  },
+  "engines": { "node": ">=22" },
+  "license": "MIT",
+  "private": true
+}

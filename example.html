@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>minfiber</title>
+  <style>
+    body { font: 16px/1.5 system-ui; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+    ul { columns: 4; padding: 0; list-style: none; }
+    .stale { opacity: 0.4; }
+  </style>
+  <div id="app"></div>
+  <script type="module">
+    import { createRoot, h, later, useEffect, useMemo, useState } from "./minfiber.js";
+
+    const everything = Array.from({ length: 20000 }, (_, i) => `row ${i}`);
+
+    function App() {
+      const [text, setText] = useState("");
+      const [wanted, setWanted] = useState("");
+      const [order, setOrder] = useState(everything);
+      const [patient, setPatient] = useState(true);
+      const list = useMemo(
+        () => order.filter((row) => row.includes(wanted)).map((row) => h("li", { key: row }, row)),
+        [order, wanted],
+      );
+      useEffect(() => {
+        document.title = `${list.length} rows`;
+      }, [list]);
+      const type = (event) => {
+        const { value } = event.target;
+        setText(value);
+        if (patient) later(() => setWanted(value));
+        else setWanted(value);
+      };
+      return [
+        h("label", null, "Search ", h("input", { value: text, oninput: type })),
+        " ",
+        h("label", null, h("input", { type: "checkbox", checked: patient, onchange: (e) => setPatient(e.target.checked) }), " the list can wait"),
+        " ",
+        h("button", { onclick: () => setOrder((rows) => [rows.at(-1), ...rows.slice(0, -1)]) }, "Last row to the front"),
+        h("ul", { className: text === wanted ? null : "stale" }, list),
+      ];
+    }
+
+    createRoot(document.getElementById("app")).render(h(App));
+  </script>
+</html>

@@ -1,0 +1,51 @@
+{
+  "node": "v26.15.0",
+  "rows": 1000,
+  "moves": [
+    {
+      "order": "last row to the front",
+      "fewest": 1,
+      "react": 999
+    },
+    {
+      "order": "first row to the end",
+      "fewest": 1,
+      "react": 1
+    },
+    {
+      "order": "two rows change places",
+      "fewest": 2,
+      "react": 997
+    },
+    {
+      "order": "10 rows go somewhere else",
+      "fewest": 10,
+      "react": 446
+    },
+    {
+      "order": "upside down",
+      "fewest": 999,
+      "react": 999
+    },
+    {
+      "order": "shuffled",
+      "fewest": 943,
+      "react": 992
+    }
+  ],
+  "one_row_changes": {
+    "components_called": 1,
+    "page_changes": 1,
+    "ms": 0.143
+  },
+  "typing_during_20000_things": {
+    "urgent": {
+      "longest_wait_ms": 37.2,
+      "list_after_ms": 68
+    },
+    "later": {
+      "longest_wait_ms": 15.7,
+      "list_after_ms": 142
+    }
+  }
+}
